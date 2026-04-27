@@ -1,16 +1,33 @@
 <p style="color: green"><%= notice %></p>
-
 <% content_for :title, "Friends" %>
 
-<h1>Friends List</h1>
-
 <div id="friends">
-  <% @friends.each do |friend| %>
-    <%= render friend %>
-    <p>
-      <%= link_to "Show this friend", friend %>
-    </p>
-  <% end %>
+  <table class="table table-bordered table-striped table-hover">
+    <thead>
+      <tr>
+        <th style="background-color: #2b3035; color: white;">First Name</th>
+        <th style="background-color: #2b3035; color: white;">Last Name</th>
+        <th style="background-color: #2b3035; color: white;">Email</th>
+        <th style="background-color: #2b3035; color: white;">Phone</th>
+        <th style="background-color: #2b3035; color: white;">X</th>
+        <th colspan="3" style="background-color: #2b3035;"></th>
+      </tr>
+    </thead>
+    <tbody>
+      <% @friends.each_with_index do |friend, index| %>
+        <tr>
+          <td><%= friend.first_name %></td>
+          <td><%= friend.last_name %></td>
+          <td><%= friend.email %></td>
+          <td><%= friend.phone %></td>
+          <td><%= friend.x %></td>
+          <td><%= link_to "Show", friend, class: "btn btn-sm btn-outline-primary" %></td>
+          <td><%= link_to "Edit", edit_friend_path(friend), class: "btn btn-sm btn-outline-secondary" %></td>
+          <td><%= link_to "Destroy", friend, data: { turbo_method: :delete, turbo_confirm: "Are you sure?" }, class: "btn btn-sm btn-outline-danger" %></td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
 </div>
 
-<%= link_to "New friend", new_friend_path %>
+<%= link_to "New friend", new_friend_path, class: "btn btn-primary" %>
